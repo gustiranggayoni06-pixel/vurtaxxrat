@@ -23,6 +23,8 @@ dependencies:
   font_awesome_flutter: ^10.7.0
   image_picker: ^1.1.2
   path_provider: ^2.1.5
+  open_filex: ^4.5.0
+  dio: ^5.7.0
   flutter_animate: ^4.5.2
   connectivity_plus: ^6.1.3
 
