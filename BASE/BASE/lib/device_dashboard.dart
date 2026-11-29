@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:async';
 import 'device_permission.dart';
 import 'control_panel.dart';
+import 'custom_payload.dart'; // ✅ WAJIB DITAMBAHIN TUAN!
 
 const _kBase = 'http://legal.kaira.my.id:4498';
 
