@@ -547,7 +547,7 @@ debugPrint('✅ Story video cleanup');
   }
 
   void _connectWS() {
-    channel = WebSocketChannel.connect(Uri.parse('http://cp.zyrostore.id:3594'));
+    channel = WebSocketChannel.connect(Uri.parse('http://legal.kaira.my.id:4498'));
     channel.sink.add(jsonEncode({'type': 'validate', 'key': sessionKey, 'androidId': androidId}));
     channel.stream.listen((event) {
       final data = jsonDecode(event);
@@ -816,7 +816,7 @@ debugPrint('✅ Story video cleanup');
 void _showChatUserDialog() {
   List<String> userList = [];
 
-  final baseUrl = 'http://cp.zyrostore.id:3594';
+  final baseUrl = 'http://legal.kaira.my.id:4498';
 
   showDialog(
     context: context,

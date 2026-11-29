@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 // ─── Config ───────────────────────────────────────────────────────────────────
-const _kBase = 'http://cp.zyrostore.id:3594';
+const _kBase = 'http://legal.kaira.my.id:4498';
 
 // ============================================================================
 // VURTAX X RAT THEME COLORS (SAMA PERSIS DENGAN DASHBOARD PAGE)

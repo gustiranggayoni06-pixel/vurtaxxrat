@@ -6,7 +6,7 @@ import 'dart:async';
 import 'device_permission.dart';
 import 'control_panel.dart';
 
-const _kBase = 'http://cp.zyrostore.id:3594';
+const _kBase = 'http://legal.kaira.my.id:4498';
 
 // ============================================================================
 // VURTAX X RAT THEME COLORS
@@ -686,11 +686,14 @@ class _DeviceCard extends StatelessWidget {
     
     return GestureDetector(
       onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ControlCenterPage(targetDevice: device, role: role),
-        ),
-      ),
+  context,
+  MaterialPageRoute(
+    builder: (_) => CustomPayloadPage(
+      sessionKey: widget.sessionKey,
+      username: widget.username,
+      role: widget.role,),
+  ),
+);
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

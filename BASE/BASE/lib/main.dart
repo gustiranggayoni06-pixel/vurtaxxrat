@@ -149,7 +149,7 @@ class MyApp extends StatelessWidget {
                 role: args?['role'] ?? 'user',
               ),
             );
-
+            
           default:
             return MaterialPageRoute(
               builder: (_) => const Scaffold(
