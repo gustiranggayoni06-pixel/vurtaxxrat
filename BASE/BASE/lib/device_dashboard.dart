@@ -538,6 +538,8 @@ class _DeviceListPage extends StatelessWidget {
   final bool isOwner;
   final PermissionResult? perm;
   final bool denied;
+  final String sessionKey; // ✅ TAMBAH
+  final String username;   // ✅ TAMBAH
   
   const _DeviceListPage({
     required this.devices,
@@ -545,6 +547,8 @@ class _DeviceListPage extends StatelessWidget {
     required this.isOwner,
     required this.perm,
     required this.denied,
+    required this.sessionKey, // ✅ TAMBAH
+    required this.username,   // ✅ TAMBAH
   });
 
   @override
@@ -593,10 +597,12 @@ class _DeviceListPage extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: _DeviceCard(
-                        device: d,
-                        isOnline: isOnline,
-                        role: role,
-                      ),
+  device: d,
+  isOnline: isOnline,
+  role: role,
+  sessionKey: sessionKey, // ✅ TAMBAH
+  username: username,     // ✅ TAMBAH
+),
                     );
                   },
                 ),
@@ -671,30 +677,38 @@ class _DeviceCard extends StatelessWidget {
   final dynamic device;
   final bool isOnline;
   final String role;
+  final String sessionKey; // ✅ TAMBAH
+  final String username;   // ✅ TAMBAH
   
   const _DeviceCard({
     required this.device,
     required this.isOnline,
     required this.role,
+    required this.sessionKey, // ✅ TAMBAH
+    required this.username,   // ✅ TAMBAH
   });
+  // ... (lanjut ke build)
 
-  @override
-  Widget build(BuildContext context) {
-    final statusColor = isOnline ? DashboardTheme.success : DashboardTheme.error;
-    final roleIconData = roleIcon(role);
-    final roleDisplay = roleDisplayName(role);
-    
-    return GestureDetector(
-      onTap: () => Navigator.push(
-  context,
-  MaterialPageRoute(
-    builder: (_) => CustomPayloadPage(
-      sessionKey: widget.sessionKey,
-      username: widget.username,
-      role: widget.role,),
-  ),
-);
-      child: Container(
+    @override
+Widget build(BuildContext context) {
+  final statusColor = isOnline ? DashboardTheme.success : DashboardTheme.error;
+  final roleIconData = roleIcon(role);
+  final roleDisplay = roleDisplayName(role);
+  
+  return GestureDetector(
+    onTap: () => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CustomPayloadPage(
+          sessionKey: sessionKey, // ✅ Huruf K gede
+          username: username,     
+          role: role,
+          listBug: const [], 
+        ),
+      ),
+    ),
+
+    child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [DashboardTheme.surface2, DashboardTheme.surface3],
@@ -1883,12 +1897,14 @@ class _DDState extends State<DeviceDashboardPage> {
                                 isOwner: _isOwner,
                               ),
                               _DeviceListPage(
-                                devices: _visible,
-                                role: widget.role,
-                                isOwner: _isOwner,
-                                perm: _perm,
-                                denied: _denied,
-                              ),
+  devices: _visible,
+  role: widget.role,
+  isOwner: _isOwner,
+  perm: _perm,
+  denied: _denied,
+  sessionKey: widget.sessionKey, // ✅ TAMBAH
+  username: widget.username,     // ✅ TAMBAH
+),
                             ],
                           ),
                         ),

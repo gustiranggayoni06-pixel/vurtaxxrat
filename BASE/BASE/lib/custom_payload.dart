@@ -14,12 +14,14 @@ class CustomPayloadPage extends StatefulWidget {
   final String sessionKey;
   final String username;
   final String role;
+  final List<Map<String, dynamic>>? listBug; // ✅ TAMBAHIN BARIS INI TUAN!
   
   const CustomPayloadPage({
     super.key,
     required this.sessionKey,
     required this.username,
     required this.role,
+    this.listBug, // ✅ Ini tetep ada
   });
 
   @override
