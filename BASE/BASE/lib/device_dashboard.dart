@@ -700,15 +700,14 @@ class _DeviceCard extends StatelessWidget {
     
     return GestureDetector(
       onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => CustomPayloadPage(
-            sessionKey: sessionKey,
-            username: username,
-            role: role,
-          ),
-        ),
-      ),
+  context,
+  MaterialPageRoute(
+    builder: (_) => ControlCenterPage(
+      targetDevice: device, // ✅ Kirim data device korban
+      role: role,
+    ),
+  ),
+),
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
